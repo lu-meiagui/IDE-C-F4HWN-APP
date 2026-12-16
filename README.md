@@ -48,6 +48,8 @@ a--;
 
 #### 4. Printing
 
+printf(); ---> p();
+
 ```c
 p("text %d and %d \n", expr1, expr2);
 ```
@@ -59,6 +61,8 @@ p("text %d and %d \n", expr1, expr2);
 
 #### 4b. Clearing the screen
 
+system("clear"); ---> c();
+
 ```
 c();
 ```
@@ -66,6 +70,8 @@ c();
 Clears **all** of the output shown on the screen (not just one line). It prints nothing. In a branch of `?:` that is not taken, it does nothing.
 
 #### 5. Waiting
+
+sleep(); ---> t();
 
 ```c
 t(expr);
@@ -75,6 +81,8 @@ Pauses for a number of milliseconds. Values outside 0–10000 are cut to that ra
 
 #### 6. Reading a number from the keypad
 
+scanf(); ---> s();
+
 ```c
 s(a);
 ```
@@ -82,6 +90,8 @@ s(a);
 Pauses the program, shows what has been printed so far, and lets the user type a number with the number keys (it is shown on screen while being typed). When finished, that number is stored in the variable `a`. `a` must exist (declared with `int` before). It is the only way to get data from outside while the program runs. It can be cut with `EXIT`.
 
 #### 7. Comparing and deciding
+
+(expression) ? true : false; 
 
 ```c
 a == b     a != b     a <= b     a >= b     a < b     a > b
@@ -94,6 +104,8 @@ c ? x : y
 - If a statement is only a ternary, at least one of the two branches must do something (`a = ...`, `a++`, `a--`, `p(`, `t(`, `s(` or `c(`). A ternary that only reads values without doing anything is an error, like any line that does nothing.
 
 #### 8. Loops
+
+while(){} ---> w();
 
 ```c
 w(c)
