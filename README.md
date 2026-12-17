@@ -198,7 +198,26 @@ The radio screen is **128 × 64 pixels**. In the editor it shows 8 lines of code
 #### FAQ (Technical Limits)
 
 > **Q: Why is the program limited to 100 lines?**  
-> **A:** Each program line uses 31 bytes of the radio's stack (the working memory of the program). The radio has 16 KB of RAM, and 100 lines leave about 280 bytes free in the worst case measured.
+> **A:** Each program line uses 31 bytes of the radio's stack (the working memory of the program). The radio has 16 KB of RAM, and 100 lines leave about 280 bytes free in the worst case measured. During testing, 255 lines made the radio show a `STACK OVERFLOW` error, so the limit was set far below that.
+
+> **Q: Why can't I save my program on the radio?**  
+> **A:** Overlay apps only have **16 bytes** of saved settings. A 100-line program is about 3 KB of text, so it does not fit. There is a second reason: while an app runs, the firmware does not allow writing the main external flash. The app runs from the same RAM buffer that is used as the flash cache, so a write would overwrite the running code.  
+> **Workaround:** keep your programs in a text file on your PC and type them into the radio with the PC macro tool (MiniC Typer).
+
+> **Q: Why are the functions named `p()`, `s()`, `w()` and `c()`?**  
+> **A:** To save space. Each line has only 30 characters, and short names let you fit more code in each line and save bytes of the 4 KB. `p()` prints, `s()` reads input, `w()` is the while loop and `c()` clears the output.
+
+> **Q: Why is there no format text in `s(a)` like `s("%d", a)`?**  
+> **A:** MiniC only has `int` variables, so the type is always the same. Dropping the format text saved bytes.
+
+> **Q: Why does the program have only one array?**  
+> **A:** More arrays cost more bytes in the interpreter. Allowing only one array saved 32 bytes. For the same reason, `a[i]++` and `a[i]--` were removed, which saved 12 more bytes. Write `a[i] = a[i] + 1` instead.
+
+> **Q: What happens if an array index is out of range?**  
+> **A:** Nothing visible. The program does not stop with an error. It keeps running with a value taken from the array (element 0 in the current build). This saved 12 bytes, so check your indexes yourself.
+
+> **Q: Why does the output show only 7 lines, with no scroll?**  
+> **A:** The output area is small and does not scroll. Use `c();` to clear it before printing the next part.
 
 ### Errors
 
