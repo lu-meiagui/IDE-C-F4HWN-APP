@@ -191,7 +191,14 @@ The radio screen is **128 × 64 pixels**. In the editor it shows 8 lines of code
 | Output text (everything printed) | 211 bytes |
 | Visible output lines on screen | 7 (no scrolling) |
 
-"Why 100 lines"?: each program line uses 31 bytes of the radio's stack (the working memory of the program). The radio has 16 KB of RAM, and 100 lines leave about 280 bytes free in the worst case that i have measured.
+#### FAQ (Technical Limits)
+
+<details>
+<summary><b>Why is the program limited to 100 lines?</b></summary>
+<br>
+Each program line uses 31 bytes of the radio's stack (the working memory of the program). Since the radio only has 16 KB of RAM, capping it at 100 lines leaves about 280 bytes of free memory in the worst-case scenario measured, preventing crashes or stack overflows.
+</details>
+
 
 ### Errors
 
