@@ -1,6 +1,10 @@
 # IDE-C-F4HWN-APP
 An interpreter and editor for a subset of C for version V7.0.0 of Armel's F4HWN firmware.
 
+## MiniC manual and features
+
+MiniC is an interpreter for a **subset** of C, made to be typed directly on the radio's number keypad. A program can have up to **100 lines** of up to **30 visible characters** each, all in lowercase. The only whitespace that is skipped is the space `" "` (no tabs). MiniC has no comments: `//`, `/* */` and `#` do not exist in programs.
+
 ### The language
 
 #### 1. Declaring variables
@@ -233,9 +237,33 @@ The radio screen is **128 × 64 pixels**. In the editor it shows 8 lines of code
 | Array index out of range → crash or undefined behavior | Never: it is quietly redirected to element `0` (always memory-safe). |
 | Compile and run on the PC | It is "compiled" (interpreted) in real time on the radio, with strict limits on lines, characters, variables and loop iterations. |
 
+### (Optional) MiniC Typer: write the code from the PC
+
+Typing on the radio's keypad is slow, because the keys use multitap (like an old phone). This repository includes a "**MiniC Typer**"!, a desktop app (Linux + X11, written in C/GTK3). It translates the code you write on the PC into the exact keypad sequence, including the F+1..F+7 shortcuts and the real multitap cycle of each key, and types it into the window that has focus.
+
+1. Install the dependencies (Debian/Ubuntu/Zorin OS):
+
+```Bash
+sudo apt install build-essential libgtk-3-dev libx11-dev libxtst-dev
+```
+
+2. Build:
+
+```Bash
+gcc -O2 -Wall -Wextra $(pkg-config --cflags gtk+-3.0) minic_macro.c -o minic_macro $(pkg-config --libs gtk+-3.0) -lX11 -lXtst -lpthread
+```
+
+3. Run `./minic_macro`, write or paste your MiniC code in the text box, and check the preview (already wrapped to 30 columns / 100 lines). Give focus to the window where you want the text typed (for example a terminal with a simulator, or just the radio's keypad while you repeat the sequence by hand). Then press **Send now** or the global shortcut (default `Ctrl+Alt+R`). You have 4 seconds to switch windows. Pressing the same shortcut again, or the button, cancels the send. The shortcut can be changed with the "Change..." button.
+
+> This tool does not replace typing on the radio. It helps you prepare and check the code on a large screen before (or while) you type it on the real keypad.
+
+This is intended for use in the [uvk1-app-bench](https://dobrishinov.github.io/uvk1-app-bench/web/) simulator.
+
+A speed of 1.5x or 2x is the sweet spot for typing; at higher speeds, the bench app tends to make errors in recording the keystrokes.
+
 ## Examples
 
-All examples below were typed using the **MiniC Typer** macro.
+All examples below were typed using the **MiniC Typer** macro and [uvk1-app-bench](https://dobrishinov.github.io/uvk1-app-bench/web/) simulator (Reducing the speed makes it less prone to errors).
 
 ### Hello, sum
 
@@ -282,9 +310,13 @@ int a=4,b=0;
 p("b=%d \n",b);
 ```
 
-Result: `b=1`.
+**Typing via macro:**
 
-<!-- Replace with: <img src="docs/ternary.gif" width="420"> -->
+![Typing ternary example with MiniC Typer](ternary.gif)
+
+**Output (`b=1`):**
+
+![Output of ternary example on radio screen](ternary.png)
 
 ### Reading a number with s()
 
@@ -295,14 +327,19 @@ b=a*2;
 p("b=%d \n",b);
 ```
 
-Result: type a number, for example `7`, and then the result is `b=14`.
+**Typing via macro:**
 
-<!-- Replace with: <img src="docs/input.gif" width="420"> -->
+![Typing input example with MiniC Typer](input.gif)
+
+**Output (typing `7` -> `b=14`):**
+
+![Output of input example typing 7 on radio screen](input7.gif)
 
 ### Full example (array + while + ternary + print)
 
 ```c
-int i=0,a[5]=(1,2,3,4,5),p1=0;
+int i=0;
+int a[5]=(1,2,3,4,5),p1=0;
 w(i<5)
 (a[i]%2==0)?p1=p1+1:p1=p1;
 i++;
@@ -310,36 +347,13 @@ i++;
 p("even=%d \n",p1);
 ```
 
-Result: `even=2`.
+**Typing via macro:**
 
-<!-- Replace with: <img src="docs/full-example.gif" width="420"> -->
+![Typing full example with MiniC Typer](full-example.gif)
 
+**Output (`even=2`):**
 
-## MiniC manual and features
-
-MiniC is an interpreter for a **subset** of C, made to be typed directly on the radio's number keypad. A program can have up to **100 lines** of up to **30 visible characters** each, all in lowercase. The only whitespace that is skipped is the space `" "` (no tabs). MiniC has no comments: `//`, `/* */` and `#` do not exist in programs.
-
-### (Optional) MiniC Typer: write the code from the PC
-
-Typing on the radio's keypad is slow, because the keys use multitap (like an old phone). This repository includes a "**MiniC Typer**"!, a desktop app (Linux + X11, written in C/GTK3). It translates the code you write on the PC into the exact keypad sequence, including the F+1..F+7 shortcuts and the real multitap cycle of each key, and types it into the window that has focus.
-
-1. Install the dependencies (Debian/Ubuntu/Zorin OS):
-
-```Bash
-sudo apt install build-essential libgtk-3-dev libx11-dev libxtst-dev
-```
-
-2. Build:
-
-```Bash
-gcc -O2 -Wall -Wextra $(pkg-config --cflags gtk+-3.0) minic_macro.c -o minic_macro $(pkg-config --libs gtk+-3.0) -lX11 -lXtst -lpthread
-```
-
-3. Run `./minic_macro`, write or paste your MiniC code in the text box, and check the preview (already wrapped to 30 columns / 100 lines). Give focus to the window where you want the text typed (for example a terminal with a simulator, or just the radio's keypad while you repeat the sequence by hand). Then press **Send now** or the global shortcut (default `Ctrl+Alt+R`). You have 4 seconds to switch windows. Pressing the same shortcut again, or the button, cancels the send. The shortcut can be changed with the "Change..." button.
-
-> This tool does not replace typing on the radio. It helps you prepare and check the code on a large screen before (or while) you type it on the real keypad.
-
-This is intended for use in the [uvk1-app-bench](https://dobrishinov.github.io/uvk1-app-bench/web/) simulator.
+![Output of full example on radio screen](full-example.png)
 
 ## Requirements
 
