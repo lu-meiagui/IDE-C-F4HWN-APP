@@ -438,6 +438,10 @@ If everything works, you will see something like:
 🧱 stack        largest frame app_main 3600 B, all frames <= 3976 B (upper bound), firmware room 4884 B
 ```
 
+The `stack` line is an estimate of the stack use (it is not an error). If the total goes over 4096 B, the script does not produce the `.app`.
+
+Now you can install it with Method 1.
+
 ## License
 
 This project is distributed under the **BSD 2-Clause** license. See the [LICENSE](LICENSE) file for the full terms.
@@ -449,6 +453,3 @@ MiniC is an interpreter for a subset of C, made to be typed directly on the numb
 ### Topics
 
 `f4hwn` `quansheng-uv-k5` `overlay-app` `c-interpreter`
-The `stack` line is an estimate of the stack use (it is not an error). If the total goes over 4096 B, the script does not produce the `.app`.
-
-Now you can install it with Method 1.
