@@ -235,7 +235,7 @@ The radio screen is **128 × 64 pixels**. In the editor it shows 8 lines of code
 
 ## Examples
 
-*(Put a GIF or PNG for each example here: on the left, writing the code with **MiniC Typer**; on the right, the radio running it.)*
+All examples below were typed using the **MiniC Typer** macro. For each example, you can see the source code, followed by the typing animation and the final output on the radio screen.
 
 ### Hello, sum
 
@@ -246,9 +246,13 @@ b=a+3;
 p("b=%d \n",b);
 ```
 
-Result: `b=8`.
+**Typing via macro:**
 
-<!-- Replace with: <img src="docs/sum.gif" width="420"> -->
+<img src="sum.gif" width="420" alt="Typing sum example with MiniC Typer">
+
+**Output (`b=8`):**
+
+<img src="sum.png" width="420" alt="Output of sum example on radio screen">
 
 ### While + array
 
