@@ -239,27 +239,79 @@ The radio screen is **128 × 64 pixels**. In the editor it shows 8 lines of code
 
 ### (Optional) MiniC Typer: write the code from the PC
 
-Typing on the radio's keypad is slow, because the keys use multitap (like an old phone). This repository includes a "**MiniC Typer**"!, a desktop app (Linux + X11, written in C/GTK3). It translates the code you write on the PC into the exact keypad sequence, including the F+1..F+7 shortcuts and the real multitap cycle of each key, and types it into the window that has focus.
+Typing on the radio's keypad is slow, because the keys use multitap (like an old phone). This repository includes "**MiniC Typer**"!, a desktop app written in C/GTK3. It translates the code you write on the PC into the corresponding keypad sequence, including the F+1..F+7 shortcuts and the multitap cycle of each key, and types it into the window that has focus.
 
-1. Install the dependencies (Debian/Ubuntu/Zorin OS):
+It also estimates the remaining time, updates that estimate when you change **Speed**, shows a notification such as **“Come back in X seconds”**, and plays a short sound when sending finishes successfully.
 
-```Bash
+#### Linux (Debian / Ubuntu / Zorin OS + X11)
+
+1. Install the dependencies:
+
+```bash
 sudo apt install build-essential libgtk-3-dev libx11-dev libxtst-dev
+```
+
+`notify-send` is optional and can be installed to enable desktop notifications:
+
+```bash
+sudo apt install libnotify-bin
 ```
 
 2. Build:
 
-```Bash
+```bash
 gcc -O2 -Wall -Wextra $(pkg-config --cflags gtk+-3.0) minic_macro.c -o minic_macro $(pkg-config --libs gtk+-3.0) -lX11 -lXtst -lpthread
 ```
 
-3. Run `./minic_macro`, write or paste your MiniC code in the text box, and check the preview (already wrapped to 30 columns / 100 lines). Give focus to the window where you want the text typed (for example a terminal with a simulator, or just the radio's keypad while you repeat the sequence by hand). Then press **Send now** or the global shortcut (default `Ctrl+Alt+R`). You have 4 seconds to switch windows. Pressing the same shortcut again, or the button, cancels the send. The shortcut can be changed with the "Change..." button.
+3. Run:
 
-> This tool does not replace typing on the radio. It helps you prepare and check the code on a large screen before (or while) you type it on the real keypad.
+```bash
+./minic_macro
+```
 
-This is intended for use in the [uvk1-app-bench](https://dobrishinov.github.io/uvk1-app-bench/web/) simulator.
+Write or paste your MiniC code in the text box and check the preview (wrapped to 30 columns / 100 lines). Give focus to the window where you want the text typed (for example, a terminal with a simulator). Then press **Send now** or the global shortcut (default `Ctrl+Alt+R`). You have 4 seconds to switch windows. Pressing the same shortcut again, or the button, cancels the send. The shortcut can be changed with the **Change...** button.
 
-A speed of 1.5x or 2x is the sweet spot for typing; at higher speeds, the bench app tends to make errors in recording the keystrokes.
+The remaining-time estimate is recalculated while sending. Increasing **Speed** makes the estimated time shorter; decreasing it makes the estimate longer. A speed of **1.5x or 2x** is the sweet spot for typing; at higher speeds, the bench app may make errors when recording keystrokes.
+
+> This tool does not replace typing on the radio. It helps you prepare and check the code on a large screen before (or while) you type it on the real keypad. The Linux version requires an **X11/Xorg** session; it does not inject keystrokes in a native Wayland session.
+
+#### Windows 10/11
+
+The Windows version uses GTK3 and the native Windows keyboard API. To build it, use **MSYS2 UCRT64**:
+
+1. Install MSYS2 from <https://www.msys2.org/>.
+2. Open **MSYS2 UCRT64** (not the MSYS terminal).
+3. Install the compiler and GTK3:
+
+```bash
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-gtk3 mingw-w64-ucrt-x86_64-pkgconf
+```
+
+4. Build the Windows version:
+
+```bash
+gcc -O2 -Wall -Wextra $(pkg-config --cflags gtk+-3.0) minic_macro_windows.c -o minic_macro.exe $(pkg-config --libs gtk+-3.0) -lpthread -lshell32 -luser32
+```
+
+Or, from the project folder, run the included build script:
+
+```bash
+./build_windows.sh
+```
+
+5. Run:
+
+```bash
+./minic_macro.exe
+```
+
+Windows may need the GTK3 runtime DLLs available on `PATH`. With the standard MSYS2 installation, you can launch the program from UCRT64 or add `C:\msys64\ucrt64\bin` to `PATH`.
+
+The Windows source and build instructions are provided, but the `.exe` must be compiled on a Windows/MSYS2 environment.
+
+#### Intended use
+
+This tool is intended for use with the [uvk1-app-bench simulator](https://dobrishinov.github.io/uvk1-app-bench/web/). You can also use it with another focused window that accepts the simulated keypad sequence.
 
 ## Examples
 
