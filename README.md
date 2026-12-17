@@ -266,9 +266,13 @@ i++;
 p("sum=%d \n",s);
 ```
 
-Result: `sum=15`.
+**Typing via macro:**
 
-<!-- Replace with: <img src="docs/while-array.gif" width="420"> -->
+![Typing while + array example with MiniC Typer](while-array.gif)
+
+**Output (`sum=15`):**
+
+![Output of while + array example on radio screen](while-array.png)
 
 ### Ternary
 
