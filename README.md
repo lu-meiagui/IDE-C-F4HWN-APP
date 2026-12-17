@@ -419,7 +419,7 @@ There are two ways:
 
 ### 1) Precompiled file
 
-1. Download "MiniC.rar" (it contains "IDE C.app") and extract it.
+1. Download "MiniC.zip" (it contains "IDE C.app") and extract it.
 2. Open the web installer: [UVStudio Apps](https://armel.github.io/uvstudio/#apps).
 3. Connect your radio to the PC with the programming cable. **The radio must be on in its normal mode.**
 4. On the page, go to **"App file (.app) / Choose file"** and select "IDE C.app".
