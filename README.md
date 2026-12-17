@@ -216,7 +216,6 @@ The radio screen is **128 × 64 pixels**. In the editor it shows 8 lines of code
 | cut with EXIT during a pause | EXIT was pressed during a `t(...)` or `s(...)` |
 | more than 20 variables at once | see the variables section |
 
-
 ### Differences from normal C
 
 | Normal C | MiniC |
@@ -233,6 +232,79 @@ The radio screen is **128 × 64 pixels**. In the editor it shows 8 lines of code
 | `a[i]++` | Works like a variable: `a[i]++;` and `a[i]--;`. |
 | Array index out of range → crash or undefined behavior | Never: it is quietly redirected to element `0` (always memory-safe). |
 | Compile and run on the PC | It is "compiled" (interpreted) in real time on the radio, with strict limits on lines, characters, variables and loop iterations. |
+
+## Examples
+
+*(Put a GIF or PNG for each example here: on the left, writing the code with **MiniC Typer**; on the right, the radio running it.)*
+
+### Hello, sum
+
+```c
+int a=0,b=0;
+a=5;
+b=a+3;
+p("b=%d \n",b);
+```
+
+Result: `b=8`.
+
+<!-- Replace with: <img src="docs/sum.gif" width="420"> -->
+
+### While + array
+
+```c
+int i=0,s=0,a[5]=(1,2,3,4,5);
+w(i<5)
+s=s+a[i];
+i++;
+;
+p("sum=%d \n",s);
+```
+
+Result: `sum=15`.
+
+<!-- Replace with: <img src="docs/while-array.gif" width="420"> -->
+
+### Ternary
+
+```c
+int a=4,b=0;
+(a%2==0)?b=1:b=2;
+p("b=%d \n",b);
+```
+
+Result: `b=1`.
+
+<!-- Replace with: <img src="docs/ternary.gif" width="420"> -->
+
+### Reading a number with s()
+
+```c
+int a=0,b=0;
+s(a);
+b=a*2;
+p("b=%d \n",b);
+```
+
+Result: type a number, for example `7`, and then the result is `b=14`.
+
+<!-- Replace with: <img src="docs/input.gif" width="420"> -->
+
+### Full example (array + while + ternary + print)
+
+```c
+int i=0,a[5]=(1,2,3,4,5),p1=0;
+w(i<5)
+(a[i]%2==0)?p1=p1+1:p1=p1;
+i++;
+;
+p("even=%d \n",p1);
+```
+
+Result: `even=2`.
+
+<!-- Replace with: <img src="docs/full-example.gif" width="420"> -->
+
 
 ## MiniC manual and features
 
@@ -259,17 +331,6 @@ gcc -O2 -Wall -Wextra $(pkg-config --cflags gtk+-3.0) minic_macro.c -o minic_mac
 > This tool does not replace typing on the radio. It helps you prepare and check the code on a large screen before (or while) you type it on the real keypad.
 
 This is intended for use in the [uvk1-app-bench](https://dobrishinov.github.io/uvk1-app-bench/web/) simulator.
-
-
-
-
-
-
-
-
-
-
-
 
 ## Requirements
 
